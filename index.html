@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SM - حمّل التطبيق</title>
+<style>
+  :root { --red:#D1000E; --bg:#FBF6EC; --fg:#1d1a17; --sub:#6b6258; --card:#fff; --line:#e8dfd0; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#121212; --fg:#f3efe8; --sub:#a79f93; --card:#1c1c1c; --line:#2c2c2c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family: "Cairo","Segoe UI",Tahoma,sans-serif; line-height:1.7; }
+  header { background:var(--red); color:#fff; text-align:center; padding:48px 20px 40px; }
+  .logo { width:96px; height:96px; border-radius:26px; background:#fff; color:var(--red); font-weight:800; font-size:38px;
+          display:flex; align-items:center; justify-content:center; margin:0 auto 12px; letter-spacing:1px; }
+  h1 { margin:0; font-size:34px; letter-spacing:4px; }
+  header p { margin:6px 0 0; opacity:.9; }
+  main { max-width:640px; margin:0 auto; padding:24px 16px 48px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
+  .btn { display:block; text-align:center; background:var(--red); color:#fff; text-decoration:none; font-weight:700;
+         font-size:18px; padding:16px; border-radius:14px; }
+  .meta { color:var(--sub); font-size:14px; margin-top:10px; text-align:center; }
+  ol { padding-inline-start:22px; margin:8px 0 0; }
+  ul { padding-inline-start:20px; margin:8px 0 0; }
+  h2 { font-size:18px; margin:0 0 6px; }
+  .note { color:var(--sub); font-size:14px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">SM</div>
+  <h1>SM</h1>
+  <p>شبكة تواصل اجتماعي · Social Media</p>
+</header>
+<main>
+  <div class="card">
+    <a id="dl" class="btn" href="#">حمّل التطبيق للأندرويد (APK)</a>
+    <div class="meta" id="ver">بنجيب آخر إصدار…</div>
+  </div>
+
+  <div class="card">
+    <h2>الجديد في آخر إصدار</h2>
+    <div id="notes" class="note">…</div>
+  </div>
+
+  <div class="card">
+    <h2>إزاي تثبّته</h2>
+    <ol>
+      <li>دوس على زرار التحميل ونزّل الملف.</li>
+      <li>افتح الملف من التنزيلات.</li>
+      <li>لو الموبايل سأل، اسمح بالتثبيت من المتصفح (مرة واحدة).</li>
+      <li>التحديثات الجاية بتتثبت فوق النسخة القديمة من غير ما تمسحها.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>التطبيق فيه إيه</h2>
+    <ul>
+      <li>بوستات بالكتابة أو بالصوت أو الكلام اللي يتحوّل لنص</li>
+      <li>موجز أخبار مصري وعالمي ورياضي</li>
+      <li>جروبات وصفحات وحسابات معلنين</li>
+      <li>خصوصية تتحكم فيها بنفسك، ورقابة أبوية</li>
+      <li>عربي وإنجليزي</li>
+    </ul>
+    <p class="note">نسخة آيفون مش موجودة لسه.</p>
+  </div>
+</main>
+<script>
+  // غيّر ده لو الإصدارات في مستودع تاني
+  var REPO = "kdplkdpl577-ship-it/sm-site";
+  var dl = document.getElementById("dl");
+  dl.href = "https://github.com/" + REPO + "/releases/latest/download/SM.apk";
+  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+    .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
+    .then(function (j) {
+      var d = new Date(j.published_at);
+      document.getElementById("ver").textContent = "الإصدار " + j.tag_name + " · " + d.toLocaleDateString("ar-EG");
+      document.getElementById("notes").textContent = (j.body || "").trim() || "تحسينات عامة.";
+    })
+    .catch(function () {
+      document.getElementById("ver").textContent = "";
+      document.getElementById("notes").textContent = "تحسينات عامة.";
+    });
+</script>
+</body>
+</html>
