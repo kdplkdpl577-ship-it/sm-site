@@ -35,7 +35,7 @@
 </header>
 <main>
   <div class="card">
-    <a id="dl" class="btn" href="#">حمّل التطبيق للأندرويد (APK)</a>
+    <a id="dl" class="btn" href="SM.apk" download>حمّل التطبيق للأندرويد (APK)</a>
     <div class="meta" id="ver">بنجيب آخر إصدار…</div>
   </div>
 
@@ -67,16 +67,11 @@
   </div>
 </main>
 <script>
-  // غيّر ده لو الإصدارات في مستودع تاني
-  var REPO = "kdplkdpl577-ship-it/sm-site";
-  var dl = document.getElementById("dl");
-  dl.href = "https://github.com/" + REPO + "/releases/latest/download/SM.apk";
-  fetch("https://api.github.com/repos/" + REPO + "/releases/latest")
+  fetch("version.json", { cache: "no-store" })
     .then(function (r) { return r.ok ? r.json() : Promise.reject(); })
     .then(function (j) {
-      var d = new Date(j.published_at);
-      document.getElementById("ver").textContent = "الإصدار " + j.tag_name + " · " + d.toLocaleDateString("ar-EG");
-      document.getElementById("notes").textContent = (j.body || "").trim() || "تحسينات عامة.";
+      document.getElementById("ver").textContent = "الإصدار " + j.version;
+      document.getElementById("notes").textContent = j.notes || "تحسينات عامة.";
     })
     .catch(function () {
       document.getElementById("ver").textContent = "";
